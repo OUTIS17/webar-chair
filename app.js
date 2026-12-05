@@ -107,7 +107,9 @@ async function startCamera(mode) {
     'vr-mode-ui': 'enabled: false',
     renderer: 'antialias: true; alpha: true',
   });
-  const marker = entity('a-marker', {
+  const marker = mode === 'chair'
+    ? document.importNode(document.querySelector('#chair-scene').content.firstElementChild, true)
+    : entity('a-marker', {
     type: 'pattern',
     url: './' + modes[mode].pattern,
     smooth: 'true',
@@ -124,16 +126,17 @@ async function startCamera(mode) {
     updateStatus();
   });
   // A 20 cm print gives five marker units per meter.
-  const content = entity('a-entity', { scale: '5 5 5' });
   if (mode === 'chair') {
-    chair = entity('a-entity', { 'gltf-model': 'url(./chair.glb)', scale: '1 1 1' });
+    chair = marker.querySelector('[gltf-model]');
     chair.addEventListener('model-loaded', () => {
       modelReady = true;
       updateStatus();
     });
     chair.addEventListener('model-error', () => showError('تعذّر تحميل موديل الكرسي.'));
-    content.append(chair);
+
   } else {
+    const content = entity('a-entity', { scale: '5 5 5' });
+    marker.append(content);
     content.append(entity('a-box', {
       width: '0.16',
       height: '0.16',
@@ -142,7 +145,6 @@ async function startCamera(mode) {
       material: 'color: #ff2020',
     }));
   }
-  marker.append(content);
   scene.append(marker, entity('a-entity', { camera: '' }));
   document.body.append(scene);
   updateScale();

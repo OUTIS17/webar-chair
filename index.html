@@ -66,5 +66,12 @@
       <p id="status" role="status" aria-live="polite"></p>
     </div>
   </section>
+  <template id="chair-scene">
+    <a-marker type="pattern" url="marker01.patt" smooth="true" smooth-count="10" smooth-tolerance="0.01" smooth-threshold="5">
+      <a-entity scale="5 5 5">
+        <a-entity gltf-model="chair.glb" scale="1 1 1"></a-entity>
+      </a-entity>
+    </a-marker>
+  </template>
 </body>
 </html>
